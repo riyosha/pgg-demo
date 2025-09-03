@@ -134,27 +134,27 @@
 
 {% block content %}
 <div class="form-container">
-    <h1 class="card-title text-center" style="margin-bottom: 30px;"><i class="far fa-edit mr-2"></i>Investment decision
+    <h1 class="card-title text-center" style="margin-bottom: 30px;"><i class="far fa-edit mr-2"></i>Contribution decision
     </h1>
     {% if round_number == 1 %}
-    <p class="info-text">You are presented with an Investment Decision: It is up to you to decide how much of your
+    <p class="info-text">After being given an initial endowment of 10 tokens, you are presented with a Contribution Decision: It is up to you to decide how much of your
         initial endowment you wish to
-        invest. This strategic choice will
-        determine the potential growth of your investment. Please consider your options carefully to maximize the
+        contribute. This strategic choice will
+        determine the potential growth of your contribution. Please consider your options carefully to maximize the
         benefit from
-        your endowment. The rest from your public investment will go to the private account.</p>
+        your endowment. The rest from your public contribution will go to the private account.</p>
     {% endif %}
     {{ formfield_errors 'public_investment' }}
     <form action="" method="post" class="mt-5">
-        <p>How much would you like to invest in the public account?</p>
+        <p>How much would you like to contribute to the shared public pool?</p>
         <div id="sliders_here"></div>
 
         <script src="{{ static 'mgslider.js' }}"></script>
 
         <script>
             $(document).ready(function (event) {
-                slider = new mgslider("public_investment", 0, 20, 1);
-                slider.yourvalue = "Your investment"
+                slider = new mgslider("public_investment", 0, 10, 1);
+                slider.yourvalue = "Your contribution"
                 slider.print(document.getElementById("sliders_here"));
 
             });

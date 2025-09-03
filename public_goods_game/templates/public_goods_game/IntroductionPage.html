@@ -106,53 +106,51 @@
 {% block content %}
 <div class="experiment-container">
     <div class="header">
-        <h1><i class="fas fa-users icon-text"></i>Exploring Cooperative Dynamics</h1>
+        <h1><i class="fas fa-users icon-text"></i> Basic Public Goods Game</h1>
     </div>
 
     <div class="section introduction">
         <h2><i class="fas fa-rocket icon-text"></i>Introduction</h2>
-        <p>Embark on a journey of social discovery to understand the dynamics of cooperation. This experiment puts you
-            at the forefront of exploring how group size{% if punishment_condition %} and punitive measures{% else %}{%
-            endif %} affect collective investment decisions in
-            public goods. Take this opportunity to shape your financial future and contribute to foundational research
-            in economic collaboration.</p>
+        <p>Welcome! In this experiment, you and five other participants will play a series of rounds in a Public Goods Game. 
+            Each round, you will be given an initial endowment of 10 tokens.
+            Then, you will decide how much of your 10-token endowment to contribute to a shared group pool. 
+            Your choices, along with those of your group members, will determine your earnings and help us understand how cooperation emerges in groups.</p>
     </div>
 
     <div class="section overview">
         <h2><i class="fas fa-binoculars icon-text"></i>Experiment Overview</h2>
-        <p>Spanning seven rounds, this experiment challenges you to navigate strategic crossroads. Each phase prompts
-            you to allocate a 20-unit endowment between communal and personal accounts. Adapt to changing group dynamics
-            while maintaining a constant group size.{% if punishment_condition %} The option to impose punishment will
-            test your decision-making. The choice is yours.{% else %}{% endif %}</p>
+        <ul>
+            <li>The experiment consists of 10 rounds with the same group members.</li>
+            <li>In each round, you will receive an initial endowment of 10 tokens and will choose how many (1 to 10) to contribute to the group pool.</li>
+            <li>The total contributions of the group will be multiplied by 2 and then evenly redistributed among all group members, regardless of their individual contributions.</li>
+            <li>Your total payoff at the end of each round will be the sum of the tokens you kept plus your share of the group pool.</li>
+            <li>Your contributions to the pool will affect your own payoff along with your group members' payoff.</li>
+            <li>After each round, you will see the total group contributions and the (anonymous) choices of other participants.</li>
+        </ul>
     </div>
 
     <div class="section stages">
 
-        {% if punishment_condition %}
-        <h2 class="stages-header"><i class="fas fa-tasks icon-text"></i>Sequential Stages</h2>
+        <h2 class="stages-header"><i class="fas fa-tasks icon-text"></i>How the Game Works</h2>
         <ol>
             <li>
-                <strong>Stage 1:</strong> Public Good Allocation - Decide how to distribute resources between collective
-                benefit and individual gain.
+                <strong>Step 1:</strong> You get an initial endowment of 10 tokens.Decide how many tokens (0–10) to contribute to the group pool.
             </li>
             <li>
-                <strong>Stage 2:</strong> Punitive Measures - In selected rounds, decide whether to enforce penalties,
-                adding a complex layer to your decisions.
+                <strong>Step 2:</strong> After all decisions, the group pool is multiplied by 2 and redistributed equally, regardless of individual contributions.
+            </li>
+            <li>
+                <strong>Step 3:</strong> See your payoff and the contributions of other group members (anonymously - you won't know who contributed how much).
+            </li>
+            <li>
+                <strong>Step 4:</strong> Repeat for 10 rounds.
             </li>
         </ol>
-
-        {% else %}
-        <h2 class="stages-header"><i class="fas fa-tasks icon-text"></i>Public Good Allocation</h2>
-        <p>Determine the optimal allocation of resources by strategically deciding how to balance the distribution
-            between the
-            enhancement of collective benefit for the greater community and the facilitation of individual gain.</p>
-        {% endif %}
     </div>
 
     <div class="encouragement">
-        <p><i class="fas fa-heart icon-text"></i>Your role as a participant is crucial. Your individual decisions will
-            collectively shape the dynamics of public contribution. We thank you for your participation and encourage
-            thoughtful decision-making throughout the experiment.</p>
+        <p><i class="fas fa-heart icon-text"></i>Your decisions matter! By participating, you help us learn about cooperation and resource sharing. 
+            Thank you for your thoughtful participation.</p>
         <div class="next-button-container">
             {{ next_button }}
         </div>

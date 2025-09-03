@@ -111,19 +111,19 @@
             <table class="table">
                 <thead>
                     <tr>
-                        <th><i class="fas fa-piggy-bank"></i> Private Payoff</th>
-                        <th><i class="fas fa-hand-holding-usd"></i> Your Public Investment</th>
-                        <th><i class="fas fa-globe"></i> Public Payoff</th>
-                        <th><i class="fas fa-wallet"></i> Total Payoff</th>
+                        <th><i class="fas fa-piggy-bank"></i> Your Contribution</th>
+                        <th><i class="fas fa-hand-holding-usd"></i> Your Payoff</th>
+                        <th><i class="fas fa-globe"></i> Total Group Contribution</th>
+                        <th><i class="fas fa-wallet"></i> All Contributions </th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
 
-                        <td>{{ player.payoff_from_private }}</td>
                         <td>{{ player.public_investment }}</td>
-                        <td>{{ player.payoff_from_public }}</td>
-                        <td>{{ player.gross_profit }}</td>
+                        <td>{{ player.gross_profit }}</td> 
+                        <td>{{ total_group_investment }}</td>
+                        <td>{{ all_contributions }}</td>
                     </tr>
                 </tbody>
             </table>
