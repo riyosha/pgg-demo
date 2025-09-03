@@ -1,5 +1,9 @@
 from os import environ
 import dj_database_url
+import os
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 SESSION_CONFIGS = [
     dict(
