@@ -37,27 +37,48 @@
         font-size: 2.5rem;
     }
 
+    h2 {
+        color: #2c3e50;
+        margin-top: 30px;
+        margin-bottom: 15px;
+    }
+
     p {
         font-size: 1rem;
+        margin-bottom: 15px;
     }
 
     .introduction,
     .overview,
-    .stages {
+    .game-instructions,
+    .examples {
         border-bottom: 2px solid #e2e8f0;
         padding-bottom: 30px;
         margin-bottom: 30px;
     }
 
-
-
-    .stages ol li {
-        counter-increment: list-counter;
-        padding-bottom: 15px;
-        position: relative;
+    .example-box {
+        background-color: #f8f9fa;
+        border-left: 4px solid #4a86e8;
+        padding: 20px;
+        margin: 15px 0;
+        border-radius: 5px;
     }
 
+    .example-box h4 {
+        color: #2c3e50;
+        margin-top: 0;
+        font-weight: 600;
+    }
 
+    .calculation {
+        background-color: #e8f4fd;
+        padding: 10px;
+        border-radius: 5px;
+        margin: 10px 0;
+        font-family: monospace;
+        font-weight: 600;
+    }
 
     .encouragement {
         font-size: 1rem;
@@ -97,8 +118,12 @@
         margin-right: 0.5rem;
     }
 
-    .stages-header {
-        margin-bottom: 1rem;
+    .highlight {
+        background-color: #fff3cd;
+        padding: 15px;
+        border-radius: 8px;
+        border-left: 4px solid #ffc107;
+        margin: 20px 0;
     }
 </style>
 {% endblock %}
@@ -106,51 +131,75 @@
 {% block content %}
 <div class="experiment-container">
     <div class="header">
-        <h1><i class="fas fa-users icon-text"></i> Basic Public Goods Game</h1>
+        <h1><i class="fas fa-users icon-text"></i>Public Goods Game</h1>
     </div>
 
     <div class="section introduction">
-        <h2><i class="fas fa-rocket icon-text"></i>Introduction</h2>
-        <p>Welcome! In this experiment, you and five other participants will play a series of rounds in a Public Goods Game. 
-            Each round, you will be given an initial endowment of 10 tokens.
-            Then, you will decide how much of your 10-token endowment to contribute to a shared group pool. 
-            Your choices, along with those of your group members, will determine your earnings and help us understand how cooperation emerges in groups.</p>
+        <h2><i class="fas fa-info-circle icon-text"></i>Please Read These Instructions Carefully</h2>
+        
+        <div class="highlight">
+            <p><strong>Token Exchange Rate:</strong> Throughout the entire experiment you can collect tokens. At the end of the experiment your tokens will be exchanged into USD with the following exchange rate:</p>
+            <p style="text-align: center; font-size: 1.2rem; font-weight: bold;">1 token = 2 USD</p>
+            <p>After calculating your earnings in USD we rounded up the amount to the nearest USD.</p>
+        </div>
+
+        <p>You are going to participate in an experiment with <strong>10 rounds</strong>.</p>
+        
+        <p>First we will provide you with general information about how a single round is played, and then you will answer some control questions on the computer to see if you understood these instructions. If you answer the control questions correctly and qualify to participate in the experiment, you will proceed to play 10 rounds of a game with the following instructions:</p>
     </div>
 
-    <div class="section overview">
-        <h2><i class="fas fa-binoculars icon-text"></i>Experiment Overview</h2>
-        <ul>
-            <li>The experiment consists of 10 rounds with the same group members.</li>
-            <li>In each round, you will receive an initial endowment of 10 tokens and will choose how many (1 to 10) to contribute to the group pool.</li>
-            <li>The total contributions of the group will be multiplied by 2 and then evenly redistributed among all group members, regardless of their individual contributions.</li>
-            <li>Your total payoff at the end of each round will be the sum of the tokens you kept plus your share of the group pool.</li>
-            <li>Your contributions to the pool will affect your own payoff along with your group members' payoff.</li>
-            <li>After each round, you will see the total group contributions and the (anonymous) choices of other participants.</li>
-        </ul>
+    <div class="section game-instructions">
+        <h2><i class="fas fa-gamepad icon-text"></i>Game Instructions</h2>
+        
+        <p>In this experiment you will be randomly assigned to a group with <strong>5 other participants</strong>. None of you will ever learn who is in the group. The other group members will be volunteers recruited from Amazon Mechanical Turk.</p>
+
+        <p>Every group member receives an initial endowment of <strong>10 tokens</strong> at the start of each round from us. You, and the other group members have to decide to keep or to contribute all or some of the tokens to a common pot, a public good. Every group member has the exact same choice.</p>
+
+        <p>The tokens you choose to keep are simply yours. The total amount which all group members contribute to the public good will be <strong>doubled by the computer and redistributed equally among all 6 group members</strong>. Every group member gets the same share of the public good regardless of their own contribution.</p>
     </div>
 
-    <div class="section stages">
+    <div class="section examples">
+        <h2><i class="fas fa-calculator icon-text"></i>Payoff Calculation Examples</h2>
+        
+        <p>Here are some examples of how your individual payoff is calculated in a round:</p>
 
-        <h2 class="stages-header"><i class="fas fa-tasks icon-text"></i>How the Game Works</h2>
-        <ol>
-            <li>
-                <strong>Step 1:</strong> You get an initial endowment of 10 tokens.Decide how many tokens (0–10) to contribute to the group pool.
-            </li>
-            <li>
-                <strong>Step 2:</strong> After all decisions, the group pool is multiplied by 2 and redistributed equally, regardless of individual contributions.
-            </li>
-            <li>
-                <strong>Step 3:</strong> See your payoff and the contributions of other group members (anonymously - you won't know who contributed how much).
-            </li>
-            <li>
-                <strong>Step 4:</strong> Repeat for 10 rounds.
-            </li>
-        </ol>
+        <div class="example-box">
+            <h4>Example 1: Everyone Contributes Everything</h4>
+            <p>Imagine that you and the 5 other group members each contribute 10 tokens to the public good. This means none of you keep anything and the total amount contributed is therefore 60 tokens. This is doubled to 120 and shared equally among all six group members. Each group member therefore earns:</p>
+            <div class="calculation">
+                Initial endowment – contribution + share of public good: 10 - 10 + 20 = 20 tokens
+            </div>
+        </div>
+
+        <div class="example-box">
+            <h4>Example 2: Nobody Contributes</h4>
+            <p>Imagine that you and the other group members each contribute 0 tokens to the public good. This means everyone keeps their 10 tokens. Total contribution is therefore 0 tokens, nobody receives anything from the public good. Yours and the other group members' income is therefore:</p>
+            <div class="calculation">
+                Initial endowment – contribution + share of public good: 10 - 0 + 0 = 10 tokens
+            </div>
+        </div>
+
+        <div class="example-box">
+            <h4>Example 3: You Contribute Less Than Others</h4>
+            <p>Imagine now that you contribute 4 tokens while the other group members each contribute 10 tokens. That is, you keep 6 tokens while the others do not keep any. The total contribution is 54 tokens, which is doubled to 108 tokens and shared equally among all members, such that each gets 18 tokens from the public good. Your income is:</p>
+            <div class="calculation">
+                Your income: 10 - 4 + 18 = 24 tokens<br>
+                Others' income: 10 - 10 + 18 = 18 tokens
+            </div>
+        </div>
+
+        <div class="example-box">
+            <h4>Example 4: You Contribute More Than Others</h4>
+            <p>Imagine now that you contribute 10 tokens while the other group members each contribute 4 tokens. That is, you keep 0 tokens while others keep 6 tokens back. The total contribution is 30 tokens, which is doubled to 60 tokens and shared equally among all members, such that each gets 10 tokens from the public good. Your income is:</p>
+            <div class="calculation">
+                Your income: 10 - 10 + 10 = 10 tokens<br>
+                Others' income: 10 - 4 + 10 = 16 tokens
+            </div>
+        </div>
     </div>
 
     <div class="encouragement">
-        <p><i class="fas fa-heart icon-text"></i>Your decisions matter! By participating, you help us learn about cooperation and resource sharing. 
-            Thank you for your thoughtful participation.</p>
+        <p><i class="fas fa-heart icon-text"></i>Your decisions matter! By participating, you help us learn about cooperation and resource sharing. Thank you for your thoughtful participation.</p>
         <div class="next-button-container">
             {{ next_button }}
         </div>

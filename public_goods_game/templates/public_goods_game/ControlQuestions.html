@@ -1,0 +1,212 @@
+{% extends "global/Page.html" %}
+{% load otree static %}
+
+{% block custom_styles %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap');
+    
+    body {
+        font-family: 'Montserrat', sans-serif;
+        background-color: #f7f9fc;
+        color: #424242;
+        line-height: 1.6;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 3% auto;
+        padding: 2% 4%;
+        background-color: #fff;
+        border-radius: 15px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    h1 {
+        color: #2c3e50;
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 2.2rem;
+    }
+
+    .intro-text {
+        background-color: #e8f4fd;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        border-left: 4px solid #4a86e8;
+    }
+
+    .question-block {
+        background-color: #f8f9fa;
+        border-radius: 10px;
+        padding: 25px;
+        margin: 25px 0;
+        border-left: 4px solid #28a745;
+    }
+
+    .question-title {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 15px;
+    }
+
+    .scenario {
+        background-color: #fff3cd;
+        padding: 15px;
+        border-radius: 8px;
+        margin: 15px 0;
+        border-left: 4px solid #ffc107;
+    }
+
+    .input-group {
+        display: flex;
+        align-items: center;
+        margin: 15px 0;
+        gap: 10px;
+    }
+
+    .form-control {
+        width: 100px;
+        padding: 8px 12px;
+        border: 2px solid #ddd;
+        border-radius: 5px;
+        font-size: 1rem;
+    }
+
+    .form-control:focus {
+        border-color: #4a86e8;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(74, 134, 232, 0.1);
+    }
+
+    .btn-primary {
+        background-color: #4a86e8;
+        border: none;
+        border-radius: 30px;
+        padding: 15px 30px;
+        font-size: 1rem;
+        font-weight: 600;
+        color: white;
+        transition: all 0.2s;
+    }
+
+    .btn-primary:hover {
+        background-color: #3a72bb;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .next-button-container {
+        text-align: center;
+        margin-top: 40px;
+    }
+
+    .error-message {
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 15px;
+        border-radius: 8px;
+        border: 1px solid #f5c6cb;
+        margin: 20px 0;
+    }
+
+    .calculation {
+        background-color: #e8f4fd;
+        padding: 10px;
+        border-radius: 5px;
+        margin: 10px 0;
+        font-family: monospace;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Control Questions</h1>
+    
+    <div class="intro-text">
+        <p><strong>The idea with the following questions is to check that you understood the instructions.</strong> To continue in the experiment it is required that you answer these questions correctly. If you answer correctly, you will automatically see the next question. If you answer incorrectly, nothing happens and you can try as many times as you like.</p>
+        
+        <p><strong>Notice:</strong> Your answers are not affecting either the experiment or your earnings. When answering, you can only use full numbers (no decimals).</p>
+    </div>
+
+    {% if form.control_question_1a.errors %}
+        <div class="error-message">
+            {{ form.control_question_1a.errors.0 }}
+        </div>
+    {% endif %}
+
+    <form method="post">
+        <div class="question-block">
+            <div class="question-title">Question 1</div>
+            
+            <div class="scenario">
+                <strong>A)</strong> Imagine that you contribute 6 tokens while the other group members each contribute 0 tokens. That is, you keep 4 tokens while the others keep their full 10 tokens. The total contribution is 6 tokens, which is doubled to 12 tokens and shared equally among all six members, such that each gets 2 tokens from the public good.
+                
+                <div class="calculation">
+                    Initial endowment – contribution + share of public good: 10 - 6 + 2 = ?
+                </div>
+                
+                <div class="input-group">
+                    <label>What is your income (in tokens)?</label>
+                    {{ form.control_question_1a }}
+                    <span>tokens</span>
+                </div>
+            </div>
+
+            <div class="scenario">
+                <strong>B)</strong> Imagine that you contribute 0 tokens while the other group members each contribute 6 tokens. That is, you keep 10 tokens while the others keep 4 tokens each. The total contribution is 30 tokens, which is doubled to 60 tokens and shared equally among all six members, such that each gets 10 tokens from the public good.
+                
+                <div class="calculation">
+                    Initial endowment – contribution + share of public good: 10 - 0 + 10 = ?
+                </div>
+                
+                <div class="input-group">
+                    <label>What is your income (in tokens)?</label>
+                    {{ form.control_question_1b }}
+                    <span>tokens</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">Question 2</div>
+            
+            <div class="scenario">
+                <strong>A)</strong> Imagine that you contribute 8 tokens while the other group members each contribute 4 tokens. That is, you keep 2 tokens while the others keep 6 tokens each. The total contribution is 28 tokens, which is doubled to 56 tokens and shared equally among all six members, such that each gets approximately 9 tokens from the public good.
+                
+                <div class="calculation">
+                    Initial endowment – contribution + share of public good: 10 - 8 + 9 = ?
+                </div>
+                
+                <div class="input-group">
+                    <label>What is your income (in tokens)?</label>
+                    {{ form.control_question_2a }}
+                    <span>tokens</span>
+                </div>
+            </div>
+
+            <div class="scenario">
+                <strong>B)</strong> Imagine that you and the other group members each contribute 3 tokens. This means you each keep 7 tokens and the total amount contributed is 18 tokens. This is doubled to 36 tokens and shared equally among all six group members, such that each gets 6 tokens from the public good.
+                
+                <div class="calculation">
+                    Initial endowment – contribution + share of public good: 10 - 3 + 6 = ?
+                </div>
+                
+                <div class="input-group">
+                    <label>What is your income (in tokens)?</label>
+                    {{ form.control_question_2b }}
+                    <span>tokens</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="next-button-container">
+            <button type="submit" class="btn btn-primary">Submit Answers</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -10,12 +10,8 @@
     body {
         font-family: 'Montserrat', sans-serif;
         background-color: #eef1f5;
-        /* Light background for the page */
         color: #4a4a4a;
-        /* Universal text color */
     }
-
-
 
     .form-container {
         position: relative;
@@ -24,7 +20,6 @@
         border: 1px solid #dfdfdf;
         border-radius: 8px;
         box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
-
         background-color: #f8f9fc;
     }
 
@@ -54,73 +49,51 @@
     /* Next button styling */
     .next-button-container .btn {
         background-color: #2980b9;
-        /* Stylized button background */
         color: white;
-        /* White text on button */
         border: none;
-        /* Removing button border */
         font-weight: bold;
-        /* Making button text bold */
         padding: 0.5rem 2rem;
-        /* Padding inside the button */
         border-radius: 5px;
-        /* Rounded corners */
         transition: background-color 0.3s ease;
-        /* Smooth background transition for hover */
     }
 
     .next-button-container .btn:hover {
         background-color: #1a5276;
-        /* Darker shade on hover */
         cursor: pointer;
-        /* Indicate button is clickable */
     }
 
     .mgslider-wrapper {
-
         border-spacing: 10px;
         margin-bottom: 20px;
         max-width: 500px;
-
     }
 
     .mgslider-limit {
         width: 10%;
         min-width: 75px;
-        /* Ensure text doesn't get too squished */
         height: 40px;
-        /* A taller height for better touch target on mobile devices */
         margin-right: 5px;
         margin-left: 5px;
-        /* Sufficient space but not too far from the slider */
         text-align: center;
         background: #eee;
         border: 1px solid #888;
         display: flex;
         justify-content: center;
         align-items: center;
-        /* Vertically center the text */
         border-radius: 5px;
         margin-bottom: 10px;
-        /* Soften the corners for a modern look */
     }
 
     .mgslider-value {
         font-variant-numeric: tabular-nums;
-        /* Additional styling could be added here if needed */
     }
 
     .mgslider-before {
         height: 16px;
-        /* Line height of the slider */
         width: 100%;
-        /* Ensure it spans the entire width of its container */
         background: #1e5bff;
-        /* Slider color */
         border-radius: 8px;
-        /* Rounded corners for the slider line */
         position: relative;
-        /* To position the slider thumb absolutely */
     }
 
     .mgslider-feedback {
@@ -129,43 +102,126 @@
         user-select: none;
         text-align: start;
     }
+    
+    .timeout-warning {
+        background-color: #fff3cd;
+        border: 1px solid #ffc107;
+        color: #856404;
+        padding: 15px;
+        border-radius: 8px;
+        margin: 20px 0;
+        text-align: center;
+    }
+    
+    .timer {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #dc3545;
+    }
+
+    .round-info {
+        background-color: #e8f4fd;
+        border: 1px solid #4a86e8;
+        color: #2c3e50;
+        padding: 10px 15px;
+        border-radius: 8px;
+        margin: 20px 0;
+        text-align: center;
+        font-weight: 600;
+    }
+
+    /* Blinking animation for timer urgency */
+    @keyframes blink {
+        0%, 50% { opacity: 1; }
+        51%, 100% { opacity: 0.3; }
+    }
 </style>
 {% endblock %}
 
 {% block content %}
 <div class="form-container">
-    <h1 class="card-title text-center" style="margin-bottom: 30px;"><i class="far fa-edit mr-2"></i>Contribution decision
+    <!-- Round information at the top -->
+    <div class="round-info">
+        <i class="fas fa-info-circle"></i> Round {{ round_number }} of {{ Constants.num_rounds }}
+    </div>
+
+    <!-- Timeout warning -->
+    <div class="timeout-warning">
+        <p><strong>⏰ Time Limit:</strong> You have <span class="timer">1:00</span> to make your decision.</p>
+        <p>If you don't respond in time, we'll automatically use the average contribution from the previous round.</p>
+    </div>
+
+    <h1 class="card-title text-center" style="margin-bottom: 30px;">
+        <i class="far fa-edit mr-2"></i>Contribution Decision
     </h1>
+    
     {% if round_number == 1 %}
-    <p class="info-text">After being given an initial endowment of 10 tokens, you are presented with a Contribution Decision: It is up to you to decide how much of your
-        initial endowment you wish to
-        contribute. This strategic choice will
-        determine the potential growth of your contribution. Please consider your options carefully to maximize the
-        benefit from
-        your endowment. The rest from your public contribution will go to the private account.</p>
+    <p class="info-text">
+        After being given an initial endowment of 10 tokens, you are presented with a Contribution Decision: It is up to you to decide how much of your initial endowment you wish to contribute. This strategic choice will determine the potential growth of your contribution. Please consider your options carefully to maximize the benefit from your endowment. The rest from your public contribution will go to the private account.
+    </p>
     {% endif %}
+
     {{ formfield_errors 'public_investment' }}
+    
     <form action="" method="post" class="mt-5">
         <p>How much would you like to contribute to the shared public pool?</p>
         <div id="sliders_here"></div>
 
         <script src="{{ static 'mgslider.js' }}"></script>
-
         <script>
             $(document).ready(function (event) {
                 slider = new mgslider("public_investment", 0, 10, 1);
                 slider.yourvalue = "Your contribution"
                 slider.print(document.getElementById("sliders_here"));
-
             });
         </script>
 
         <div class="next-button-container">
             {{ next_button }}
         </div>
-        <div class="game-round-info">
-            Round: {{ round_number }}
-        </div>
     </form>
 </div>
+
+<!-- Timer script -->
+<script>
+    // Show countdown timer - hardcode 60 seconds (1 minute)
+    var timeLeft = 60;
+    var timerElement = document.querySelector('.timer');
+    
+    if (timerElement) {
+        // Initialize timer display
+        function updateTimerDisplay() {
+            var minutes = Math.floor(timeLeft / 60);
+            var seconds = timeLeft % 60;
+            timerElement.textContent = minutes + ':' + (seconds < 10 ? '0' : '') + seconds;
+        }
+        
+        // Initial display
+        updateTimerDisplay();
+        
+        // Start the countdown
+        var timer = setInterval(function() {
+            timeLeft--;
+            updateTimerDisplay();
+            
+            // Change color when time is running low (last 60 seconds)
+            if (timeLeft <= 60) {
+                timerElement.style.color = '#dc3545';
+                timerElement.style.fontWeight = 'bold';
+            }
+            
+            // Change color when time is very low (last 30 seconds)
+            if (timeLeft <= 30) {
+                timerElement.style.color = '#dc3545';
+                timerElement.style.animation = 'blink 1s infinite';
+            }
+            
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                timerElement.textContent = 'Time up!';
+                timerElement.style.animation = 'none';
+            }
+        }, 1000);
+    }
+</script>
 {% endblock %}

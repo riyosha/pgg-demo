@@ -100,12 +100,51 @@
             margin-top: 20px;
         }
     }
+
+    .auto-advance-warning {
+        background-color: #e7f3ff;
+        border: 1px solid #4a86e8;
+        color: #2c3e50;
+        padding: 15px;
+        border-radius: 8px;
+        margin: 20px 0;
+        text-align: center;
+        font-weight: 600;
+    }
+    
+    .countdown-timer {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #dc3545;
+    }
+    
+    @keyframes pulse {
+        0% { opacity: 1; }
+        50% { opacity: 0.5; }
+        100% { opacity: 1; }
+    }
+    
+    .timer-urgent {
+        animation: pulse 1s infinite;
+    }
 </style>
 {% endblock custom_styles %}
 
 {% block content %}
 <div class="container">
     <h1><i class="fas fa-chart-bar"></i> Results</h1>
+    
+    <!-- ADD THE MISSING AUTO-ADVANCE WARNING DIV -->
+    <div class="auto-advance-warning">
+        {% if round_number < Constants.num_rounds %}
+            <p><strong>⏱️ Auto-advance:</strong> Next round will start in <span class="countdown-timer">30</span> seconds.</p>
+            <p><em>You can also click "Continue" to proceed immediately.</em></p>
+        {% else %}
+            <p><strong>⏱️ Session ending:</strong> Final results will show in <span class="countdown-timer">30</span> seconds.</p>
+            <p><em>You can also click "Continue" to see final results immediately.</em></p>
+        {% endif %}
+    </div>
+    
     <div class="card mt-3">
         <div class="card-body">
             <table class="table">
@@ -119,7 +158,6 @@
                 </thead>
                 <tbody>
                     <tr>
-
                         <td>{{ player.public_investment }}</td>
                         <td>{{ player.gross_profit }}</td> 
                         <td>{{ total_group_investment }}</td>
@@ -136,4 +174,36 @@
         </div>
     </div>
 </div>
+
+<!-- FIXED JAVASCRIPT - HARDCODE THE TIMEOUT VALUE -->
+<script>
+    var timeLeft = 30; // Hardcode 30 seconds to avoid template issues
+    var timerElement = document.querySelector('.countdown-timer');
+    
+    if (timerElement) {
+        function updateCountdown() {
+            timerElement.textContent = timeLeft;
+            
+            // Add urgency styling when time is low
+            if (timeLeft <= 10) {
+                timerElement.classList.add('timer-urgent');
+            }
+            
+            if (timeLeft <= 0) {
+                clearInterval(countdownTimer);
+                timerElement.textContent = '0';
+                // The page will auto-advance via oTree's timeout mechanism
+            }
+        }
+        
+        // Initial display
+        updateCountdown();
+        
+        // Start countdown
+        var countdownTimer = setInterval(function() {
+            timeLeft = timeLeft - 1;
+            updateCountdown();
+        }, 1000);
+    }
+</script>
 {% endblock content %}

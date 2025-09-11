@@ -78,7 +78,7 @@ if OTREE_PRODUCTION:
     CSRF_COOKIE_SECURE = True
 else:
     # Your existing local settings
-    DEBUG = True
+    DEBUG = False
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",

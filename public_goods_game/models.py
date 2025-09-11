@@ -21,6 +21,12 @@ class Group(BaseGroup):
 
     def set_first_stage_earnings(self):
         players = self.get_players()
+
+        # Ensure all players have a contribution (handle any remaining None values)
+        for p in players:
+            if p.public_investment is None:
+                p.public_investment = Constants.endowment // 2
+
         self.total_group_investment = sum([p.public_investment for p in players])
 
         for p in players:
@@ -43,8 +49,38 @@ class Player(BasePlayer):
         min=0,
         max=Constants.endowment,
         initial=None,
-        verbose_name="How much would you like to invest in the public account?",
-        # Specify to use a slider widget
-        widget=widgets.RadioSelect,
-        choices=[i for i in range(0, Constants.endowment + 1)],
+        verbose_name="How much would you like to contribute to the public pool?",
+    )
+
+    # Fixed control question fields - remove widget conflicts
+    control_question_1a = models.IntegerField(
+        verbose_name="What is your income (in tokens)?",
+        min=0,
+        max=100,
+        blank=True,
+        null=True,
+    )
+
+    control_question_1b = models.IntegerField(
+        verbose_name="What is your income (in tokens)?",
+        min=0,
+        max=100,
+        blank=True,
+        null=True,
+    )
+
+    control_question_2a = models.IntegerField(
+        verbose_name="What is your income (in tokens)?",
+        min=0,
+        max=100,
+        blank=True,
+        null=True,
+    )
+
+    control_question_2b = models.IntegerField(
+        verbose_name="What is your income (in tokens)?",
+        min=0,
+        max=100,
+        blank=True,
+        null=True,
     )
