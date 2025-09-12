@@ -43,6 +43,17 @@ class ControlQuestions(Page):
         return None
 
 
+# Wait page before each round starts
+class RoundStartWaitPage(WaitPage):
+    title_text = "Waiting for all players"
+    body_text = "Please wait while other players join this round..."
+
+    wait_for_all_players = True
+
+    def is_displayed(self):
+        return self.round_number > 0
+
+
 class Contribution(Page):
     form_model = "player"
     form_fields = ["public_investment"]
@@ -194,6 +205,7 @@ class FinalGameResults(Page):
 page_sequence = [
     IntroductionPage,
     ControlQuestions,
+    RoundStartWaitPage,
     Contribution,
     GroupWaitPage,
     FirstStageResults,
