@@ -1,2 +1,2 @@
-web: otree prodserver --port=$PORT
+web: otree prodserver $PORT
 worker: otree timeoutworker
