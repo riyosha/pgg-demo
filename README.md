@@ -43,26 +43,23 @@ This is a multi-round public goods game where participants make contribution dec
 
 ## Screenshots of the UI 
 
-## Screenshots of the UI 
+![Screenshot 1](screenshots/1.png)
 
-![Screenshot 1](./screenshots/Screenshot%202025-09-12%20at%2011.42.11%20AM.png)
+![Screenshot 2](screenshots/2.png)
 
-![Screenshot 2](./screenshots/Screenshot%202025-09-12%20at%2011.42.30%20AM.png)
+![Screenshot 3](screenshots/3.png)
 
-![Screenshot 3](./screenshots/Screenshot%202025-09-12%20at%2011.42.48%20AM.png)
+![Screenshot 4](screenshots/4.png)
 
-![Screenshot 4](./screenshots/Screenshot%202025-09-12%20at%2011.43.05%20AM.png)
+![Screenshot 5](screenshots/5.png)
 
-![Screenshot 5](./screenshots/Screenshot%202025-09-12%20at%2011.43.17%20AM.png)
+![Screenshot 7](screenshots/7.png)
 
-![Screenshot 6](./screenshots/Screenshot%202025-09-12%20at%2011.44.43%20AM.png)
+![Screenshot 6](screenshots/6.png)
 
-![Screenshot 7](./screenshots/Screenshot%202025-09-12%20at%2011.44.54%20AM.png)
+![Screenshot 8](screenshots/8.png)
 
-![Screenshot 8](./screenshots/Screenshot%202025-09-12%20at%2011.45.11%20AM.png)
-
-![Screenshot 9](./screenshots/Screenshot%202025-09-12%20at%2011.45.35%20AM.png)
-
+![Screenshot 9](screenshots/9.png)
 
 
 ## Configuration & Customization
@@ -238,3 +235,7 @@ otree devserver
 
 # Access at: http://localhost:8000/demo/public_goods_game
 ```
+
+
+## Attribution
+This project is based on the original work by [awerks](https://github.com/awerks) and has been modified and enhanced for research purposes.

@@ -14,7 +14,7 @@ SESSION_CONFIGS = [
         num_rounds=2,
         # Add payment settings
         participation_fee=10.00,  # Base payment
-        real_world_currency_per_point=0.01,  # Bonus conversion
+        real_world_currency_per_point=2,  # Bonus conversion
         mturk_hit_settings=dict(
             keywords="experiment, decision making, psychology",
             title="Decision Making Experiment (15-20 minutes)",
@@ -62,7 +62,7 @@ ADMIN_PASSWORD = environ.get("OTREE_ADMIN_PASSWORD")
 
 DEMO_PAGE_INTRO_HTML = """ """
 
-SECRET_KEY = "7790715217501"
+SECRET_KEY = environ.get("OTREE_SECRET_KEY", "7790715217501")
 
 # production settings
 OTREE_PRODUCTION = os.environ.get("OTREE_PRODUCTION") not in {None, "", "0", "False"}
@@ -85,28 +85,3 @@ else:
             "NAME": BASE_DIR / "db.sqlite3",
         }
     }
-
-
-"""
-# Mturk credentials
-AWS_ACCESS_KEY_ID = environ.get('AWS_ACCESS_KEY_ID')
-AWS_SECRET_ACCESS_KEY = environ.get('AWS_SECRET_ACCESS_KEY')
-
-# MTurk settings
-MTurk_SANDBOX = True  # Start with sandbox for testing
-
-
-# Database credentials
-
-DATABASES = {
-    'default': dj_database_url.config(
-        default='sqlite:///db.sqlite3',
-        conn_max_age=600,
-        conn_health_checks=True,
-    )
-}
-
-# MTurk settings
-OTREE_PRODUCTION = True
-MTurk_SANDBOX = False  # Set to True for testing
-"""
