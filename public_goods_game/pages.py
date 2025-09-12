@@ -15,6 +15,7 @@ class IntroductionPage(Page):
         return self.round_number == 1
 
 
+# control questions to ensure understanding
 class ControlQuestions(Page):
     form_model = "player"
     form_fields = [
